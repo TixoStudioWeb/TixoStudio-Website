@@ -23,6 +23,16 @@
       <a href="#contact">Contact</a>
     </nav>
     <a class="header-link" href="#games">Explore Our Games <span>↗</span></a>
+    <div class="auth-area">
+      <div class="auth-guest" id="auth-guest">
+        <button type="button" class="auth-link" data-auth-open="signin">Sign in</button>
+        <button type="button" class="auth-link auth-primary auth-signup-btn" data-auth-open="signup">Sign up</button>
+      </div>
+      <div class="auth-user-wrap" id="auth-user" hidden>
+        <span class="auth-user">Hi, <b id="auth-name"></b></span>
+        <button type="button" class="auth-link" id="auth-logout">Log out</button>
+      </div>
+    </div>
     <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.body.classList.toggle('nav-open')">☰</button>
   </header>
 
@@ -150,5 +160,31 @@
       <div class="footer-links"><a href="#games">GAMES</a><a href="#studio">STUDIO</a><a href="#contact">CONTACT</a></div>
     </div>
   </footer>
+  <div class="auth-modal" id="auth-modal" aria-hidden="true">
+    <div class="auth-box" role="dialog" aria-modal="true" aria-label="Account">
+      <button type="button" class="auth-close" aria-label="Close" data-auth-close>×</button>
+      <form class="auth-form" id="form-signin" novalidate>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>SIGN <span>IN.</span></h2>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="auth-msg" role="alert"></p>
+        <button class="button button-green auth-submit" type="submit">SIGN IN <span>↗</span></button>
+        <p class="auth-switch">New to TIXO? <button type="button" data-auth-open="signup">Create an account</button></p>
+      </form>
+      <form class="auth-form" id="form-signup" novalidate hidden>
+        <p class="eyebrow">JOIN THE UNIVERSE</p>
+        <h2>SIGN <span>UP.</span></h2>
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+        <p class="auth-msg" role="alert"></p>
+        <button class="button button-green auth-submit" type="submit">CREATE ACCOUNT <span>↗</span></button>
+        <p class="auth-switch">Already have an account? <button type="button" data-auth-open="signin">Sign in</button></p>
+      </form>
+    </div>
+  </div>
+  <script src="auth.js" defer></script>
 </body>
 </html>
